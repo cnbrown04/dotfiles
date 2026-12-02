@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Separate Chromium profile that Claude can drive over CDP (Playwright connectOverCDP).
+# Chromium refuses remote debugging on the default profile, so this uses its own data dir.
+exec chromium \
+  --user-data-dir="${XDG_CONFIG_HOME:-$HOME/.config}/chromium-claude" \
+  --remote-debugging-address=127.0.0.1 \
+  --remote-debugging-port="${CHROMIUM_CLAUDE_PORT:-9222}" \
+  --class=chromium-claude \
+  --enable-features=AcceleratedVideoDecodeLinuxGL,VaapiVideoDecoder,VaapiIgnoreDriverChecks,VaapiOnNvidiaGPUs \
+  "$@"

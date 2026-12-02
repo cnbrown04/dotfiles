@@ -21,7 +21,7 @@ Scope {
     // Pinned apps: desktop entry id + the window app ids that belong to it
     // (find a window's app id with: hyprctl activewindow).
     readonly property var pinned: [
-        { entry: "brave-browser",               appIds: ["brave-browser"] },
+        { entry: "zen",                         appIds: ["zen"] },
         { entry: "com.mitchellh.ghostty",       appIds: ["com.mitchellh.ghostty"] },
         { entry: "org.gnome.Nautilus",          appIds: ["org.gnome.Nautilus"] },
         { entry: "com.onepassword.OnePassword", appIds: ["com.onepassword.OnePassword", "1Password"] },
