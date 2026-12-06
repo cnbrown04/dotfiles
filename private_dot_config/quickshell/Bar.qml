@@ -21,7 +21,7 @@ Scope {
     //   /StatusNotifierWatcher org.kde.StatusNotifierWatcher RegisteredStatusNotifierItems
     readonly property var hiddenTrayIds: ["1Password"]
     // Tray items whose left-click Activate does something useful; every other item opens its menu on left-click
-    // (LibrePods, Proton VPN and Electron apps ignore Activate)
+    // (Pods, Proton VPN and Electron apps ignore Activate)
     readonly property var activateTrayIds: ["vicinae"]
 
     // Keep the default sink bound so its volume/mute properties are live.
@@ -202,7 +202,17 @@ Scope {
                         visible: !root.hiddenTrayIds.some(prefix => (modelData.id ?? "").startsWith(prefix))
                         anchors.verticalCenter: parent?.verticalCenter
                         implicitSize: 16
-                        source: modelData.icon
+                        // Pods' AirPods icons (pods-{buds,pro,max}-symbolic) are dark-grey GNOME symbolics, so
+                        // draw our glyph in the bar colour instead. Its other icons (battery-caution) stay.
+                        readonly property string podsIcon: (String(modelData.icon).match(/\/pods-([a-z]+)-symbolic$/) ?? [])[1] ?? ""
+                        source: podsIcon !== "" ? "" : modelData.icon
+
+                        Glyph {
+                            visible: trayIcon.podsIcon !== ""
+                            anchors.centerIn: parent
+                            size: 16
+                            code: trayIcon.podsIcon === "max" ? 0xF02CB : 0xF184F  // headphones / earbuds
+                        }
 
                         // App name for the hover label: Title, else the tooltip title, else the id
                         readonly property string appName: modelData.title || modelData.tooltipTitle || modelData.id || ""

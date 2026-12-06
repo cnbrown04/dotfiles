@@ -76,7 +76,7 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("udiskie")                                        -- automount USB drives
     hl.exec_cmd("moniqued")                                       -- monique hotplug profile daemon
     hl.exec_cmd("keyd-hypr-mapper")                               -- per-app Cmd mappings + keyboard mode (keyd)
-    hl.exec_cmd("librepods --start-minimized")                    -- AirPods controls (tray), ~/.local/bin
+    hl.exec_cmd("systemctl --user start podsd.service")           -- Pods AirPods daemon (graphical-session.target isn't used here)
 
     hl.dispatch(hl.dsp.focus({ workspace = 1 }))                  -- start focused on the primary monitor
     hl.exec_cmd("wl-paste --type text --watch cliphist store")    -- clipboard history (text)

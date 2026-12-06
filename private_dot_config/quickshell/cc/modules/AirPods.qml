@@ -1,4 +1,5 @@
-// AirPods (while connected): batteries, listening mode, Conversation Awareness. Data from AirPods.qml (LibrePods).
+// AirPods (while connected): batteries, listening mode, Adaptive level, Conversation Awareness, One-Bud ANC, ear
+// detection. Data from AirPods.qml (Pods' podsd).
 import QtQuick
 import QtQuick.Layouts
 import qs
@@ -19,12 +20,11 @@ CcModule {
 
         property int code
         property string label
-        property string mode            // LibrePods' menu text for this mode
+        property string mode            // Pods' noise value for this mode
 
         Layout.fillWidth: true
         Layout.preferredWidth: 1        // equal widths
         spacing: 4
-        visible: AirPods.modes.some(e => e.text === mode)
 
         // Keyboard navigation (ControlCenter.qml)
         readonly property bool ccNav: true
@@ -60,52 +60,100 @@ CcModule {
                 size: 32
                 interactive: false
                 checked: true
-                code: 0xF184F  // earbuds
+                code: AirPods.isHeadset ? 0xF02CB : 0xF184F  // headphones / earbuds
             }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
 
-                CcText { Layout.fillWidth: true; kind: "heading"; text: AirPods.device?.name ?? "AirPods" }
+                CcText { Layout.fillWidth: true; kind: "heading"; text: AirPods.name }
                 CcText {
                     Layout.fillWidth: true
                     kind: "caption"
                     function fmt(label, b) {
                         return b.level < 0 ? "" : label + " " + b.level + "%" + (b.charging ? "⚡" : "");
                     }
-                    text: !AirPods.running ? "LibrePods isn't running"
+                    text: (AirPods.isHeadset ? fmt("Battery", AirPods.headset)
                         : [fmt("L", AirPods.left), fmt("R", AirPods.right), fmt("Case", AirPods.caseBattery)]
-                            .filter(s => s !== "").join("  ") || "Connected"
+                            .filter(s => s !== "").join("  ")) || "Connected"
                 }
-            }
-            CcIconButton {
-                visible: AirPods.running
-                code: 0xF01D8  // dots-horizontal
-                size: 28
-                glyphSize: 16
-                onClicked: { mod.cc.close(); AirPods.openWindow(); }
             }
         }
 
         RowLayout {
             Layout.fillWidth: true
-            visible: AirPods.modes.length > 0
+            visible: AirPods.hasNoiseControl
             spacing: 4
 
-            ModeButton { code: 0xF10D3; label: "Off"; mode: "Off" }                       // circle-off-outline
-            ModeButton { code: 0xF02CB; label: "Noise Cancel"; mode: "Noise Cancellation" } // headphones
-            ModeButton { code: 0xF07C5; label: "Transparency"; mode: "Transparency" }       // ear-hearing
-            ModeButton { code: 0xF0068; label: "Adaptive"; mode: "Adaptive" }               // auto-fix
+            ModeButton { code: 0xF10D3; label: "Off"; mode: "off"; visible: AirPods.hasOff }                 // circle-off-outline
+            ModeButton { code: 0xF02CB; label: "Noise Cancel"; mode: "anc" }                                 // headphones
+            ModeButton { code: 0xF07C5; label: "Transparency"; mode: "transparency" }                        // ear-hearing
+            ModeButton { code: 0xF0068; label: "Adaptive"; mode: "adaptive"; visible: AirPods.hasAdaptive }  // auto-fix
         }
 
-        CcSwitchRow {
-            Layout.leftMargin: 4
-            visible: AirPods.conversation !== null
-            code: 0xF05CB  // account-voice
-            label: "Conversation Awareness"
-            enabled: AirPods.conversation?.enabled ?? false
-            checked: AirPods.conversation?.checkState === Qt.Checked
-            onToggled: AirPods.toggleConversation()
+        // Adaptive noise level: more transparency (left) ↔ more noise cancellation (right)
+        CcSlider {
+            Layout.fillWidth: true
+            visible: AirPods.hasAdaptive && AirPods.mode === "adaptive"
+            code: 0xF0068  // auto-fix
+            value: (AirPods.pendingLevel >= 0 ? AirPods.pendingLevel : AirPods.adaptiveLevel) / 100
+            onMoved: v => AirPods.setAdaptiveLevel(v * 100)
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 0
+
+            CcSwitchRow {
+                visible: AirPods.hasConversation
+                code: 0xF05CB  // account-voice
+                label: "Conversation Awareness"
+                checked: AirPods.conversation
+                onToggled: AirPods.setConversation(!AirPods.conversation)
+            }
+            CcSwitchRow {
+                visible: AirPods.hasOneBudAnc
+                code: 0xF1852  // earbuds-outline
+                label: "One-Bud ANC"
+                checked: AirPods.oneBudAnc
+                onToggled: AirPods.setOneBudAnc(!AirPods.oneBudAnc)
+            }
+
+            // Ear detection: click (or Enter/Space) steps through what pauses media
+            RowLayout {
+                id: earRow
+
+                readonly property var steps: ["one", "both", "off"]
+                readonly property var captions: ({ one: "One Bud Out", both: "Both Out", off: "Never" })
+                function next() {
+                    AirPods.setEarDetection(steps[(steps.indexOf(AirPods.earDetection) + 1) % steps.length]);
+                }
+
+                readonly property bool ccNav: true
+                readonly property int navRadius: Theme.rowRadius
+                function navActivate() { next(); }
+                function navToggle() { next(); }
+
+                visible: AirPods.hasEarDetection
+                Layout.fillWidth: true
+                Layout.leftMargin: 6
+                Layout.rightMargin: 6
+                Layout.preferredHeight: 32
+                spacing: 8
+
+                Glyph { code: 0xF03E4; size: 16; color: Theme.accent }  // pause
+                CcText { Layout.fillWidth: true; text: "Pause Media When" }
+                CcText {
+                    kind: "caption"
+                    text: earRow.captions[AirPods.earDetection] ?? ""
+                    MouseArea {
+                        anchors.fill: parent
+                        anchors.margins: -6
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: earRow.next()
+                    }
+                }
+            }
         }
     }
 }

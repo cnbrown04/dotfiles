@@ -24,7 +24,6 @@ Scope {
         { entry: "zen",                         appIds: ["zen"] },
         { entry: "com.mitchellh.ghostty",       appIds: ["com.mitchellh.ghostty"] },
         { entry: "org.gnome.Nautilus",          appIds: ["org.gnome.Nautilus"] },
-        { entry: "com.onepassword.OnePassword", appIds: ["com.onepassword.OnePassword", "1Password"] },
         { entry: "com.orcaslicer.OrcaSlicer",   appIds: ["orca-slicer", "OrcaSlicer"] },
     ]
 

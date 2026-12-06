@@ -1,37 +1,89 @@
 pragma Singleton
 import Quickshell
-import Quickshell.Bluetooth
-import Quickshell.Services.SystemTray
+import Quickshell.Io
 import QtQuick
 
-// AirPods state and controls, read from LibrePods' tray item (~/config.md 1.21). LibrePods publishes the
-// batteries in its tooltip ("L: 80% R: 75%⚡ C: -") and the controls in its DBusMenu (listening-mode
-// radio group, "Conversation Detection" checkbox), so no extra IPC is needed.
+// AirPods state and controls from Pods' podsd daemon (~/config.md 1.21). The daemon keeps its whole state as one
+// line of JSON in $XDG_STATE_HOME/pods/status.json (removed when it stops) and takes changes via `pods set`.
+// Keys: ~/.local/share/pods/app/current/plugin/README.md and github.com/superultrainc/pods knowledge/pods-status-schema.md
 Singleton {
     id: pods
 
-    readonly property var tray: SystemTray.items.values.find(i => i.id === "librepods") ?? null
-    readonly property var device: Bluetooth.defaultAdapter?.devices.values
-        .find(d => d.connected && /airpods/i.test(d.name)) ?? null
-    readonly property bool connected: device !== null
-    readonly property bool running: tray !== null
+    readonly property string statusFile:
+        (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/pods/status.json"
 
-    // Batteries: { level: 0-100 or -1, charging: bool }, level -1 = unknown or not in the case/ear
-    function battery(label) {
-        const m = (tray?.tooltipDescription ?? "").match(new RegExp(label + ": (\\d+)%(⚡)?"));
-        return m ? { level: parseInt(m[1]), charging: m[2] !== undefined } : { level: -1, charging: false };
+    property var status: null                                   // parsed status.json, null while podsd is down
+    readonly property bool running: status !== null
+    readonly property bool connected: status?.connected === true // the control link, not just Bluetooth
+    readonly property string name: status?.device_name || status?.model_name || "AirPods"
+    readonly property bool isHeadset: status?.is_headset === true
+
+    // Batteries: { level: 0-100 or -1 when unknown, charging, inEar }
+    function battery(b) {
+        return b?.available === true ? { level: b.level, charging: b.charging === true, inEar: b.in_ear === true }
+                                     : { level: -1, charging: false, inEar: false };
     }
-    readonly property var left: battery("L")
-    readonly property var right: battery("R")
-    readonly property var caseBattery: battery("C")
+    readonly property var left: battery(status?.left)
+    readonly property var right: battery(status?.right)
+    readonly property var caseBattery: battery(status?.case)
+    readonly property var headset: battery(status?.headset)
 
-    QsMenuOpener { id: menu; menu: pods.tray?.menu ?? null }
-    readonly property var entries: menu.children.values
-    readonly property var modes: entries.filter(e => e.buttonType === QsMenuButtonType.RadioButton)
-    readonly property string mode: modes.find(e => e.checkState === Qt.Checked)?.text ?? ""
-    readonly property var conversation: entries.find(e => e.text === "Conversation Detection") ?? null
+    // Listening mode: "off" | "anc" | "transparency" | "adaptive" ("" while unknown)
+    readonly property string mode: ["off", "anc", "transparency", "adaptive"][status?.noise_mode] ?? ""
+    readonly property int adaptiveLevel: status?.adaptive_noise_level ?? 50
+    readonly property bool conversation: status?.conversational_awareness === true
+    readonly property bool oneBudAnc: status?.one_bud_anc_mode === true
+    // Ear detection: "one" | "both" | "off" (which removal pauses media)
+    readonly property string earDetection: ["one", "both", "off"][status?.ear_detection_behavior ?? 0] ?? "one"
 
-    function setMode(text) { modes.find(e => e.text === text)?.triggered(); }
-    function toggleConversation() { if (conversation?.enabled) conversation.triggered(); }
-    function openWindow() { entries.find(e => e.text === "Open Window")?.triggered(); }
+    // What this model can do (a missing supports_* key falls back like Pods' own panel does)
+    readonly property bool hasNoiseControl: status?.supports_noise_control ?? true
+    readonly property bool hasOff: status?.supports_noise_off ?? true
+    readonly property bool hasAdaptive: status?.supports_adaptive ?? (status?.is_pro_series === true)
+    readonly property bool hasConversation: status?.supports_conversational_awareness ?? (status?.is_pro_series === true)
+    readonly property bool hasOneBudAnc: status?.supports_one_bud_anc ?? (status?.is_pro_series === true)
+    readonly property bool hasEarDetection: (status?.model_int ?? 0) !== 0
+
+    function set(key, value) { Quickshell.execDetached(["pods", "set", key, String(value)]); }
+    function setMode(m) { set("noise", m); }
+    function setConversation(on) { set("conversational_awareness", on); }
+    function setOneBudAnc(on) { set("one_bud_anc", on); }
+    function setEarDetection(v) { set("ear_detection", v); }
+    // Slider drags send at most one level every 100 ms, always ending on the last one
+    property int pendingLevel: -1
+    function setAdaptiveLevel(n) {
+        pendingLevel = Math.round(Math.max(0, Math.min(100, n)));
+        if (!levelThrottle.running) levelThrottle.start();
+    }
+    Timer {
+        id: levelThrottle
+        interval: 100
+        onTriggered: if (pods.pendingLevel >= 0) { pods.set("adaptive_level", pods.pendingLevel); pods.pendingLevel = -1; }
+    }
+
+    function parse(text) {
+        try {
+            const s = JSON.parse(text);
+            pods.status = s?.schema_version === 1 ? s : null;
+        } catch (e) {
+            pods.status = null;
+        }
+    }
+
+    FileView {
+        id: file
+        path: pods.statusFile
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: pods.parse(text())
+        onLoadFailed: pods.status = null
+    }
+    // The daemon writes the file late at start and deletes it on stop; catch either if the watch misses it
+    Timer {
+        interval: 5000
+        running: true
+        repeat: true
+        onTriggered: file.reload()
+    }
 }
