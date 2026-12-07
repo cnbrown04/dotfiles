@@ -1,0 +1,46 @@
+{
+  "variables": {
+    "--bg-primary": "rgba(36, 36, 36, 0.90)",
+    "--bg-secondary": "rgba(255, 255, 255, 0.05)",
+    "--bg-tertiary": "rgba(255, 255, 255, 0.07)",
+    "--bg-hover": "rgba(255, 255, 255, 0.06)",
+    "--bg-selected": "rgba(255, 255, 255, 0.13)",
+    "--bg-popup": "rgba(36, 36, 36, 0.96)",
+    "--bg-secondary-full-opacity": "#2b2b2b",
+
+    "--text-primary": "#dedede",
+    "--text-secondary": "#afafaf",
+    "--text-tertiary": "#7a7a7a",
+    "--text-on-accent": "#1c1c1c",
+
+    "--border-color": "rgba(255, 255, 255, 0.10)",
+    "--separator": "rgba(255, 255, 255, 0.10)",
+    "--divider-soft": "rgba(255, 255, 255, 0.06)",
+
+    "--rim-light": "rgba(255, 255, 255, 0.07)",
+    "--rim-shade": "rgba(0, 0, 0, 0.75)",
+
+    "--accent-primary": "#ffffff",
+    "--accent-primary-rgb": "255, 255, 255",
+    "--accent-primary-fill": "#ffffff",
+
+    "--asyar-brand": "#ffffff",
+    "--asyar-brand-hover": "rgba(255, 255, 255, 0.85)",
+    "--asyar-brand-muted": "rgba(255, 255, 255, 0.16)",
+    "--asyar-brand-subtle": "rgba(255, 255, 255, 0.08)",
+
+    "--shadow-focus": "0 0 0 1px rgba(255, 255, 255, 0.35)",
+
+    "--radius-xs": "4px",
+    "--radius-sm": "6px",
+    "--radius-md": "10px",
+    "--radius-lg": "12px",
+    "--radius-xl": "14px",
+
+    "--font-ui": "\"JetBrainsMono Nerd Font\", \"JetBrains Mono\", monospace",
+    "--font-mono": "\"JetBrainsMono Nerd Font\", \"JetBrains Mono\", monospace",
+
+    "--scrollbar-thumb": "rgba(255, 255, 255, 0.16)",
+    "--control-knob": "#ffffff"
+  }
+}

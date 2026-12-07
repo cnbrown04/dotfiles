@@ -19,10 +19,10 @@ Scope {
     // Tray icons to hide, matched by StatusNotifierItem id prefix.
     // List current ids with: busctl --user get-property org.kde.StatusNotifierWatcher
     //   /StatusNotifierWatcher org.kde.StatusNotifierWatcher RegisteredStatusNotifierItems
-    readonly property var hiddenTrayIds: ["1Password"]
+    readonly property var hiddenTrayIds: ["1Password", "tray-icon tray app asyar-tray"]
     // Tray items whose left-click Activate does something useful; every other item opens its menu on left-click
     // (Pods, Proton VPN and Electron apps ignore Activate)
-    readonly property var activateTrayIds: ["vicinae"]
+    readonly property var activateTrayIds: []
 
     // Keep the default sink bound so its volume/mute properties are live.
     PwObjectTracker {

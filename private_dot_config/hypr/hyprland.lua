@@ -21,8 +21,8 @@ local host = require("host")
 ---------------------
 
 local terminal    = "ghostty"
-local menu        = "vicinae toggle"
-local clipboard   = "cliphist list | vicinae dmenu -n Clipboard -p 'Search clipboard' | cliphist decode | wl-copy"
+local menu        = "asyar-summon"
+local clipboard   = "xdg-open asyar://extensions/clipboard-history/show-clipboard"
 
 
 -------------------------------
@@ -72,7 +72,7 @@ hl.on("hyprland.start", function ()
     end
     hl.exec_cmd("dock-icons --quiet; qs")                         -- dock icon tiles for new apps, then quickshell (bar, dock, polkit)
     hl.exec_cmd("systemctl --user start hokum.service")           -- notification daemon (graphical-session.target isn't used here)
-    hl.exec_cmd("vicinae server")                                 -- launcher daemon
+    hl.exec_cmd("GTK_THEME=adw-gtk3-dark asyar")                  -- launcher daemon (dark GTK backing matches theme)
     hl.exec_cmd("udiskie")                                        -- automount USB drives
     hl.exec_cmd("moniqued")                                       -- monique hotplug profile daemon
     hl.exec_cmd("keyd-hypr-mapper")                               -- per-app Cmd mappings + keyboard mode (keyd)
@@ -229,7 +229,7 @@ hl.config({
 -- SUPER+SHIFT+V (keyd maps them in /etc/keyd/macos-layers).
 local mainMod = "ALT"
 
--- Apps (everything else launches from vicinae)
+-- Apps (everything else launches from Asyar)
 hl.bind(mainMod .. " + T",         hl.dsp.exec_cmd(terminal), { description = "Apps: Terminal" })
 hl.bind("SUPER + SPACE",           hl.dsp.exec_cmd(menu), { description = "Apps: Launcher" })          -- Cmd+Space (keyd), like Spotlight
 hl.bind("SUPER + SHIFT + V",       hl.dsp.exec_cmd(clipboard), { description = "Apps: Clipboard history" })     -- Cmd+Shift+V (keyd)
@@ -386,6 +386,16 @@ hl.layer_rule({
     no_anim      = true,
 })
 
+-- Blur behind the Quickshell AirDrop device picker (same setup as polkit-blur)
+hl.layer_rule({
+    name  = "airdrop-picker-blur",
+    match = { namespace = "^quickshell-airdrop-picker$" },
+
+    blur         = true,
+    ignore_alpha = 0.3,
+    no_anim      = true,
+})
+
 -- Blur behind the Quickshell keyboard shortcuts cheat sheet (same setup as polkit-blur)
 hl.layer_rule({
     name  = "cheatsheet-blur",
@@ -409,4 +419,13 @@ hl.window_rule({
     match = { class = "com.github.monique" },
 
     float = true,
+})
+
+hl.window_rule({
+    name  = "float-asyar",
+    match = { class = "^asyar$" },
+
+    float    = true,
+    center   = true,
+    rounding = 20,
 })

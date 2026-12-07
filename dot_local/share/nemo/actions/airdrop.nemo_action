@@ -1,0 +1,8 @@
+[Nemo Action]
+Name=Send with AirDrop
+Comment=Send selected files via AirDrop
+Exec=/home/caleb/.local/bin/airdrop-send %F
+Icon-Name=network-wireless-symbolic
+Selection=notnone
+Extensions=nodirs;
+Quote=double

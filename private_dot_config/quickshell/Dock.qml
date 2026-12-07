@@ -23,7 +23,7 @@ Scope {
     readonly property var pinned: [
         { entry: "zen",                         appIds: ["zen"] },
         { entry: "com.mitchellh.ghostty",       appIds: ["com.mitchellh.ghostty"] },
-        { entry: "org.gnome.Nautilus",          appIds: ["org.gnome.Nautilus"] },
+        { entry: "nemo",                        appIds: ["nemo"] },
         { entry: "com.orcaslicer.OrcaSlicer",   appIds: ["orca-slicer", "OrcaSlicer"] },
     ]
 
@@ -332,7 +332,7 @@ Scope {
                                     onClicked: mouse => {
                                         const item = cell.modelData;
                                         if (item.kind === "trash") {
-                                            Quickshell.execDetached(["nautilus", "trash:///"]);
+                                            Quickshell.execDetached(["nemo", "trash:///"]);
                                             return;
                                         }
                                         const launchNew = mouse.button === Qt.MiddleButton;

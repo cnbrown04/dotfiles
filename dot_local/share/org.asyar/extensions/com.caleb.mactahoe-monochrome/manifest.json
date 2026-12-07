@@ -1,0 +1,12 @@
+{
+  "id": "com.caleb.mactahoe-monochrome",
+  "name": "MacTahoe Monochrome",
+  "version": "1.0.0",
+  "description": "Matches Quickshell/Hyprland MacTahoe dark monochrome glass theme and JetBrains Mono",
+  "author": "Caleb",
+  "type": "theme",
+  "icon": "icon:palette",
+  "minAppVersion": "0.1.0",
+  "platforms": ["macos", "linux", "windows"],
+  "commands": []
+}

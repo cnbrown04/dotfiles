@@ -36,6 +36,6 @@ wl-copy --type image/png < "$file"
         "Screenshot copied" "$(basename "$file")") || exit 0
     case "$action" in
         default|annotate) exec satty -f "$file" -o "${file%.png}-annotated.png" ;;
-        open) exec nautilus --select "$file" ;;
+        open) exec nemo "$file" ;;
     esac
 ) > /dev/null 2>&1 &

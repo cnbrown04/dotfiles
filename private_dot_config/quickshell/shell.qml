@@ -8,5 +8,6 @@ ShellRoot {
     Bar {}
     Dock {}
     PolkitDialog {}
+    AirDropPicker {}
     Cheatsheet {}
 }

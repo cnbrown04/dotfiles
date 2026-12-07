@@ -18,6 +18,8 @@ application/x-extension-shtml=zen.desktop
 application/xhtml+xml=zen.desktop
 application/x-extension-xhtml=zen.desktop
 application/x-extension-xht=zen.desktop
+inode/directory=nemo.desktop
+x-scheme-handler/asyar=asyar.desktop
 
 [Added Associations]
 application/x-zerosize=nvim.desktop;
