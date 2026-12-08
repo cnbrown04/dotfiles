@@ -19,3 +19,9 @@ if [ -n "$gpgconf" ] && [ -z "${SSH_CONNECTION:-}" ]; then
 fi
 unset gpgconf
 [ -n "${TTY:-}" ] && export GPG_TTY="$TTY"
+
+# FIDO2 SSH keys: ssh shows "tap your key" through SSH_ASKPASS. Debian ships no
+# askpass, so without this the tap prompt never appears. Linux desktop only.
+if [ "$(uname -s)" = Linux ] && [ -x "$HOME/.local/bin/ssh-askpass-notify" ]; then
+  export SSH_ASKPASS="$HOME/.local/bin/ssh-askpass-notify"
+fi
