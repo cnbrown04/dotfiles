@@ -1,41 +1,40 @@
-# GitHub logs in with the PIV key first: gpg-agent (SSH_AUTH_SOCK) asks for its
-# PIN once per plug-in, so a push needs no PIN and no tap. The FIDO2 keys from
-# Host * are the fallback. This block has to come before the 1Password Match,
-# because ssh keeps the first IdentityAgent it reads. ControlMaster keeps the
-# connection open for 30 minutes, so a burst of pushes and pulls logs in once.
+# ssh keeps the first value it reads for each option, so the specific blocks
+# come first and Host * last.
+
+# GitHub keeps the connection open for 30 minutes, so a burst of pushes and
+# pulls logs in once.
 Host github.com
-	IdentityAgent SSH_AUTH_SOCK
-{{- /* Same key as user.signingkey in .gitconfig. */}}
-{{- if eq .chezmoi.hostname "hephaestus" }}
-	IdentityFile ~/.ssh/id_ecdsa_piv_token2.pub
-{{- else }}
-	IdentityFile ~/.ssh/id_ecdsa_piv_nano.pub
-{{- end }}
 	ControlMaster auto
 	ControlPath ~/.ssh/cm-%C
 	ControlPersist 30m
 
-# 1Password SSH agent, when it's running. On macOS chezmoi symlinks
+# 1Password holds the keys of iac-admin (Ansible) and of the VPS, so those two
+# use its agent when it's running. On macOS chezmoi symlinks
 # ~/.1password/agent.sock to 1Password's socket so this path works everywhere.
-Match host * exec "test -S %d/.1password/agent.sock"
+# originalhost is the name as typed, before HostName changes it.
+Match user iac-admin exec "test -S %d/.1password/agent.sock"
+	IdentityAgent ~/.1password/agent.sock
+Match originalhost vps,23.94.103.178 exec "test -S %d/.1password/agent.sock"
 	IdentityAgent ~/.1password/agent.sock
 
-# The FIDO2 keys are the default keys for each host: the YubiKey 5C Nano and
-# the Token2 first, then the backup YubiKey. hephaestus never has the Nano, so
-# its config has no line for it. IdentitiesOnly stops the agent from offering
-# its other keys. A host that needs a key in 1Password gets its own block above
-# this one, with IdentityFile set to the .pub file of that key.
 # The VPS takes the "Main SSH MacBook" key from 1Password.
 Host vps 23.94.103.178
 	HostName 23.94.103.178
 	User caleb
 	IdentityFile ~/.ssh/id_ed25519_1p_main.pub
 
+# Every other login uses the PIV key (P-384) through gpg-agent (SSH_AUTH_SOCK).
+# gpg-agent asks for its PIN once per plug-in, so a login needs no PIN and no
+# tap. The primary key comes first (the same key as user.signingkey in
+# .gitconfig: the Token2 on hephaestus, which never has the Nano, the Nano
+# elsewhere), then the backup YubiKey. IdentitiesOnly stops the agent from
+# offering its other keys. The FIDO2 keys were retired on 2026-12-08.
 Host *
 	IdentitiesOnly yes
-{{- /* The YubiKey 5C Nano never goes in hephaestus. */}}
-{{- if ne .chezmoi.hostname "hephaestus" }}
-	IdentityFile ~/.ssh/id_ed25519_sk_nano
+	IdentityAgent SSH_AUTH_SOCK
+{{- if eq .chezmoi.hostname "hephaestus" }}
+	IdentityFile ~/.ssh/id_ecdsa_piv_token2.pub
+{{- else }}
+	IdentityFile ~/.ssh/id_ecdsa_piv_nano.pub
 {{- end }}
-	IdentityFile ~/.ssh/id_ed25519_sk_token2
-	IdentityFile ~/.ssh/id_ed25519_sk_backup
+	IdentityFile ~/.ssh/id_ecdsa_piv_backup.pub
