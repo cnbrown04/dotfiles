@@ -1,3 +1,20 @@
+# GitHub logs in with the PIV key first: gpg-agent (SSH_AUTH_SOCK) asks for its
+# PIN once per plug-in, so a push needs no PIN and no tap. The FIDO2 keys from
+# Host * are the fallback. This block has to come before the 1Password Match,
+# because ssh keeps the first IdentityAgent it reads. ControlMaster keeps the
+# connection open for 30 minutes, so a burst of pushes and pulls logs in once.
+Host github.com
+	IdentityAgent SSH_AUTH_SOCK
+{{- /* Same key as user.signingkey in .gitconfig. */}}
+{{- if eq .chezmoi.hostname "hephaestus" }}
+	IdentityFile ~/.ssh/id_ecdsa_piv_token2.pub
+{{- else }}
+	IdentityFile ~/.ssh/id_ecdsa_piv_nano.pub
+{{- end }}
+	ControlMaster auto
+	ControlPath ~/.ssh/cm-%C
+	ControlPersist 30m
+
 # 1Password SSH agent, when it's running. On macOS chezmoi symlinks
 # ~/.1password/agent.sock to 1Password's socket so this path works everywhere.
 Match host * exec "test -S %d/.1password/agent.sock"
