@@ -29,6 +29,7 @@ local clipboard   = "xdg-open asyar://extensions/clipboard-history/show-clipboar
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
+hl.env("XCURSOR_THEME", "breeze_cursors")   -- Plasma's Breeze cursor (2026-12-18; was the Adwaita default)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 -- gpg-agent is the SSH agent. It holds the PIV key that signs git commits.
