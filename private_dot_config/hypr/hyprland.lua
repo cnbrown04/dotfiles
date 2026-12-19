@@ -149,8 +149,8 @@ hl.config({
         -- Blurs whatever is behind translucent windows (e.g. Ghostty at 80% opacity)
         blur = {
             enabled   = true,
-            size      = 4,   -- was 3/1 until 2026-12-19; bumped for frost behind Asyar (8/3 and 6/2 were too much)
-            passes    = 2,
+            size      = 4,   -- was 3/1 until 2026-12-19; bumped for frost behind Asyar/Ghostty (8/3, 6/2 and 4/2 were too much)
+            passes    = 1,
             vibrancy  = 0.1696,
         },
     },
