@@ -44,7 +44,7 @@ Scope {
     // ---- What's on the home screens ------------------------------------------------------------
     readonly property var screens: [
         ["Connectivity", "AirPods", "Sound", "NowPlaying", "Power"],
-        [["Tailscale", "ProtonVpn"], ["TextRendering"]],
+        [["Tailscale", "ProtonVpn"], ["TextRendering", "DarkMode"]],
     ]
 
     readonly property int panelWidth: 376   // wide enough that no title or label wraps

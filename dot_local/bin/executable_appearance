@@ -1,0 +1,32 @@
+#!/bin/sh
+# appearance: desktop-wide dark/light mode (Control Center "Dark Mode" row, ~/config.md 1.35).
+#
+#   appearance                    print the mode as JSON: {"dark":true}
+#   appearance dark|light|toggle  switch it, live
+#
+# Two settings, because apps read different ones:
+#   color-scheme  prefer-dark / default  GTK4/libadwaita, Chromium/Helium/Electron, Qt (through the settings portal)
+#   gtk-theme     adw-gtk3-dark / adw-gtk3  GTK3 apps and WebKitGTK (Asyar): WebKitGTK ignores color-scheme
+#                                       and only goes by the GTK theme name (tested 2026-12-19)
+# Quickshell's bar/dock and Ghostty stay dark either way.
+set -e
+
+iface=org.gnome.desktop.interface
+is_dark() { [ "$(gsettings get $iface color-scheme)" = "'prefer-dark'" ]; }
+
+set_mode() {
+    if [ "$1" = dark ]; then
+        gsettings set $iface color-scheme prefer-dark
+        gsettings set $iface gtk-theme adw-gtk3-dark
+    else
+        gsettings set $iface color-scheme default
+        gsettings set $iface gtk-theme adw-gtk3
+    fi
+}
+
+case "${1:-status}" in
+    status) printf '{"dark":%s}\n' "$(is_dark && echo true || echo false)" ;;
+    dark|light) set_mode "$1" ;;
+    toggle) if is_dark; then set_mode light; else set_mode dark; fi ;;
+    *) sed -n '4,5p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2 ;;
+esac
