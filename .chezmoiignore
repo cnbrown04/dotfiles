@@ -21,6 +21,7 @@ CLAUDE.md
 .config/mimeapps.list
 .config/autostart
 .config/systemd
+.config/ghostty/blur.css
 .local/bin/lua-language-server
 {{- end }}
 

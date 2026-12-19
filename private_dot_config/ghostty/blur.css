@@ -1,0 +1,6 @@
+/* Loaded by gtk-custom-css in ./config. GTK 4.24 turns backdrop-filter: blur() into an ext-background-effect blur
+   region for the compositor. Hyprland then blurs behind the window with its own decoration.blur settings; without a
+   region it skips the blur entirely (GTK sends an empty one). The radius here doesn't matter to Hyprland. */
+window {
+  backdrop-filter: blur(14px);
+}
