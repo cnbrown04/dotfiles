@@ -4,14 +4,14 @@ import QtQuick
 
 // Palette and metrics from the MacTahoe GTK theme (dark, transparent variant):
 // https://github.com/vinceliuice/MacTahoe-gtk-theme  src/sass/{_colors,_variables}.scss + gnome-shell/
-// Accents stay monochrome (white) instead of MacTahoe's blue; font is JetBrains Mono.
+// Accents stay monochrome (white) instead of MacTahoe's blue; font is Adwaita Sans (was JetBrains Mono until 2026-12-18).
 Singleton {
     // Text
     readonly property color fg: "#dedede"            // $fg_color
     readonly property color altFg: "#afafaf"         // $alt_fg_color
     readonly property color dim: "#7a7a7a"
     readonly property color panelFg: "#ffffff"       // $panel_fg (transparent panel)
-    readonly property string font: "JetBrainsMono Nerd Font"
+    readonly property string font: "Adwaita Sans"
     readonly property string iconFont: "JetBrainsMono Nerd Font"   // Glyph.qml: Nerd Font icons by codepoint
     readonly property int fontSize: 14               // 11pt body ($base_font_size)
     readonly property int fontSizeSmall: 12          // caption

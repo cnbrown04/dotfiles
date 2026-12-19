@@ -37,7 +37,7 @@
     "--radius-lg": "12px",
     "--radius-xl": "14px",
 
-    "--font-ui": "\"JetBrainsMono Nerd Font\", \"JetBrains Mono\", monospace",
+    "--font-ui": "\"Adwaita Sans\", sans-serif",
     "--font-mono": "\"JetBrainsMono Nerd Font\", \"JetBrains Mono\", monospace",
 
     "--scrollbar-thumb": "rgba(255, 255, 255, 0.16)",
