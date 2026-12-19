@@ -22,7 +22,7 @@ Singleton {
     readonly property color track: "#29ffffff"       // $track_color, 16%
 
     // Top bar: transparent panel with pill buttons
-    readonly property int barHeight: 44              // 32px pills + 6px margin top/bottom
+    readonly property int barHeight: 44              // pills centered in it; windows start under the workspace bubble (Bar.qml)
     readonly property int pillHeight: 32             // $menuitem_size
     readonly property color panelHover: "#26ffffff"  // $panel_hover (= $panel_divider), 15%
     readonly property color panelActive: "#47ffffff" // $panel_active (= $panel_track), 28%

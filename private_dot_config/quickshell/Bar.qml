@@ -79,6 +79,10 @@ Scope {
                 right: true
             }
             implicitHeight: Theme.barHeight
+            // Reserve space only down to the bottom of what's visible at rest: the 22px workspace bubble, centered
+            // (pills only get a background on hover). Hyprland's gaps_out (10px) is then the whole gap between the
+            // bar and windows, the same as at the screen edges.
+            exclusiveZone: (Theme.barHeight + 22) / 2
             color: "transparent"
 
             // Soft scrim so white text stays readable over bright wallpapers (not in MacTahoe)
