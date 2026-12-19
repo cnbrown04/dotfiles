@@ -66,7 +66,7 @@ Item {
             CcText {
                 Layout.fillWidth: true
                 text: item.title
-                font.weight: item.current ? Font.Bold : Font.Normal
+                font.weight: item.current ? Font.DemiBold : Font.Normal
             }
             CcText {
                 Layout.fillWidth: true

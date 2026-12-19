@@ -179,7 +179,7 @@ Scope {
                                         color: Theme.fg
                                         font.family: Theme.font
                                         font.pixelSize: Theme.fontSize
-                                        font.weight: Font.Bold
+                                        font.weight: Font.DemiBold
                                         wrapMode: Text.Wrap
                                     }
 

@@ -132,7 +132,7 @@ CcPage {
                         color: Theme.panelFg
                         font.family: Theme.font
                         font.pixelSize: Theme.fontBody
-                        font.weight: net.modelData.connected ? Font.Bold : Font.Normal
+                        font.weight: net.modelData.connected ? Font.DemiBold : Font.Normal
                         elide: Text.ElideRight
                     }
                     Text {

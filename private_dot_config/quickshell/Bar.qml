@@ -126,7 +126,7 @@ Scope {
                             color: Theme.panelFg
                             font.family: Theme.font
                             font.pixelSize: Theme.fontSizeSmall
-                            font.weight: dot.modelData.active ? Font.Bold : Font.Medium
+                            font.weight: dot.modelData.active ? Font.DemiBold : Font.Medium
                             opacity: dot.modelData.active || dot.modelData.urgent ? 1 : 0.5
                             Behavior on opacity { NumberAnimation { duration: 200 } }
                         }

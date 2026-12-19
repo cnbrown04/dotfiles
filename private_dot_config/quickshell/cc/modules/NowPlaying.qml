@@ -68,7 +68,7 @@ CcModule {
                     color: Theme.panelFg
                     font.family: Theme.font
                     font.pixelSize: Theme.fontBody
-                    font.weight: Font.Bold
+                    font.weight: Font.DemiBold
                     elide: Text.ElideRight
                 }
                 Text {

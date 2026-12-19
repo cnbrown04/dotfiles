@@ -13,6 +13,6 @@ Text {
                   : kind === "section" ? Theme.fontSizeSmall
                   : kind === "caption" || kind === "hint" ? Theme.fontCaption
                   : Theme.fontBody
-    font.weight: kind === "title" || kind === "heading" || kind === "section" ? Font.Bold : Font.Normal
+    font.weight: kind === "title" || kind === "heading" || kind === "section" ? Font.DemiBold : Font.Normal
     elide: Text.ElideRight
 }

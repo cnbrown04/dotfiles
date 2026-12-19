@@ -94,7 +94,7 @@ Item {
             color: pb.armed ? Theme.panelFg : Theme.altFg
             font.family: Theme.font
             font.pixelSize: Theme.fontCaption
-            font.weight: pb.armed ? Font.Bold : Font.Normal
+            font.weight: pb.armed ? Font.DemiBold : Font.Normal
             Behavior on color { ColorAnimation { duration: 200 } }
         }
     }

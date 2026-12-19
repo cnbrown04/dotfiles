@@ -273,7 +273,7 @@ Scope {
                                             color: "#3a3a3a"
                                             font.family: Theme.font
                                             font.pixelSize: parent.height * 0.5
-                                            font.bold: true
+                                            font.weight: Font.DemiBold
                                         }
                                     }
                                 }

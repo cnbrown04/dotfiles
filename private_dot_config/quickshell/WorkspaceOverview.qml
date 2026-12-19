@@ -323,7 +323,7 @@ Scope {
                     color: card.active ? Theme.accentFg : Theme.panelFg
                     font.family: Theme.font
                     font.pixelSize: Theme.fontCaption
-                    font.weight: Font.Bold
+                    font.weight: Font.DemiBold
                 }
             }
         }
@@ -363,7 +363,7 @@ Scope {
                         color: Theme.altFg
                         font.family: Theme.font
                         font.pixelSize: Theme.fontCaption
-                        font.weight: Font.Bold
+                        font.weight: Font.DemiBold
                         opacity: ov.open ? 1 : 0
                         Behavior on opacity { NumberAnimation { duration: 300 } }
                     }

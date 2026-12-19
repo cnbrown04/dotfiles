@@ -255,7 +255,7 @@ Scope {
                             color: Theme.panelFg
                             font.family: Theme.font
                             font.pixelSize: Theme.fontTitle + 2
-                            font.bold: true
+                            font.weight: Font.DemiBold
                         }
                         Text {
                             anchors.right: parent.right
@@ -296,7 +296,7 @@ Scope {
                                             color: Theme.dim
                                             font.family: Theme.font
                                             font.pixelSize: Theme.fontCaption
-                                            font.bold: true
+                                            font.weight: Font.DemiBold
                                             bottomPadding: 4
                                         }
 

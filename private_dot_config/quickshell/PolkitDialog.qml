@@ -231,7 +231,7 @@ Scope {
                     color: Theme.panelFg
                     font.family: Theme.font
                     font.pixelSize: Theme.fontTitle
-                    font.bold: true
+                    font.weight: Font.DemiBold
                 }
 
                 Item { width: 1; height: 8 }
@@ -398,7 +398,7 @@ Scope {
                             color: Theme.accentFg
                             font.family: Theme.font
                             font.pixelSize: Theme.fontBody
-                            font.bold: true
+                            font.weight: Font.DemiBold
                         }
                         MouseArea {
                             id: okArea

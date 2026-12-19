@@ -197,7 +197,7 @@ Scope {
                                 color: Theme.panelFg
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontDisplay
-                                font.weight: Font.Bold
+                                font.weight: Font.DemiBold
                             }
                             Text {
                                 Layout.alignment: Qt.AlignBaseline
@@ -272,7 +272,7 @@ Scope {
                             color: Theme.panelFg
                             font.family: Theme.font
                             font.pixelSize: 14
-                            font.weight: Font.Bold
+                            font.weight: Font.DemiBold
                         }
 
                         // "Today" chip, shown when you've wandered away
@@ -295,7 +295,7 @@ Scope {
                                 color: Theme.panelFg
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontCaption
-                                font.weight: Font.Bold
+                                font.weight: Font.DemiBold
                             }
                             MouseArea {
                                 id: todayMouse
@@ -332,7 +332,7 @@ Scope {
                                 color: Theme.dim
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontCaption
-                                font.weight: Font.Bold
+                                font.weight: Font.DemiBold
                             }
                         }
                     }
@@ -400,7 +400,7 @@ Scope {
                                              : cell.weekend ? Theme.altFg : Theme.panelFg
                                         font.family: Theme.font
                                         font.pixelSize: Theme.fontBody
-                                        font.weight: cell.isToday || cell.isSelected ? Font.Bold : Font.Normal
+                                        font.weight: cell.isToday || cell.isSelected ? Font.DemiBold : Font.Normal
                                     }
 
                                     MouseArea {
@@ -443,7 +443,7 @@ Scope {
                                 color: Theme.panelFg
                                 font.family: Theme.font
                                 font.pixelSize: Theme.fontSizeSmall
-                                font.weight: Font.Bold
+                                font.weight: Font.DemiBold
                             }
                             Caption {
                                 Layout.rightMargin: 6
