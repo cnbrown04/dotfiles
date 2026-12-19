@@ -136,8 +136,9 @@ hl.config({
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
 
+        -- Off: a 4px near-black shadow read as a black border around every window (2026-12-18)
         shadow = {
-            enabled      = true,
+            enabled      = false,
             range        = 4,
             render_power = 3,
             color        = 0xee000000,
