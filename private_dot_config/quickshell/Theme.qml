@@ -23,7 +23,8 @@ Singleton {
 
     // Top bar: transparent panel with pill buttons
     readonly property int barHeight: 44              // pills centered in it; windows start under the workspace bubble (Bar.qml)
-    readonly property int pillHeight: 32             // $menuitem_size
+    readonly property int pillHeight: 24             // bar hover pills (MacTahoe $menuitem_size is 32; 24 since 2026-12-19)
+    readonly property int wsBubbleHeight: 20         // workspace number bubble (was 22 until 2026-12-19); Bar.qml's exclusiveZone follows it
     readonly property color panelHover: "#26ffffff"  // $panel_hover (= $panel_divider), 15%
     readonly property color panelActive: "#47ffffff" // $panel_active (= $panel_track), 28%
     readonly property color panelTextShadow: "#59000000"  // not in MacTahoe; keeps text readable on bright wallpapers

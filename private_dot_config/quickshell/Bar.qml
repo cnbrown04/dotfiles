@@ -79,10 +79,10 @@ Scope {
                 right: true
             }
             implicitHeight: Theme.barHeight
-            // Reserve space only down to the bottom of what's visible at rest: the 22px workspace bubble, centered
+            // Reserve space only down to the bottom of what's visible at rest: the workspace bubble, centered
             // (pills only get a background on hover). Hyprland's gaps_out (10px) is then the whole gap between the
             // bar and windows, the same as at the screen edges.
-            exclusiveZone: (Theme.barHeight + 22) / 2
+            exclusiveZone: (Theme.barHeight + Theme.wsBubbleHeight) / 2
             color: "transparent"
 
             // Soft scrim so white text stays readable over bright wallpapers (not in MacTahoe)
@@ -117,8 +117,8 @@ Scope {
                         required property var modelData
                         visible: modelData.id > 0 && modelData.monitor === bar.hyprMonitor
                         anchors.verticalCenter: parent?.verticalCenter
-                        width: modelData.active ? 30 : 18
-                        height: 22
+                        width: modelData.active ? 28 : 16
+                        height: Theme.wsBubbleHeight
                         radius: height / 2
                         color: modelData.active ? Theme.panelActive : "transparent"
                         Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
