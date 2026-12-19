@@ -67,7 +67,7 @@ CcModule {
                     text: media.p?.trackTitle || media.p?.identity || "Not Playing"
                     color: Theme.panelFg
                     font.family: Theme.font
-                    font.pixelSize: Theme.fontBody
+                    font.pixelSize: Theme.fontSizeSmall
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
                 }

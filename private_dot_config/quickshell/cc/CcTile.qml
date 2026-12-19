@@ -53,7 +53,6 @@ CcModule {
         CcText {
             Layout.fillWidth: true
             kind: "heading"
-            font.pixelSize: Theme.fontSizeSmall
             text: tile.label
         }
     }

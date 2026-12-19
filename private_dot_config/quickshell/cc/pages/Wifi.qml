@@ -131,7 +131,7 @@ CcPage {
                         text: net.modelData.name
                         color: Theme.panelFg
                         font.family: Theme.font
-                        font.pixelSize: Theme.fontBody
+                        font.pixelSize: Theme.fontSizeSmall
                         font.weight: net.modelData.connected ? Font.DemiBold : Font.Normal
                         elide: Text.ElideRight
                     }
@@ -179,7 +179,7 @@ CcPage {
                     color: Theme.fg
                     selectionColor: Theme.focusRing
                     font.family: Theme.font
-                    font.pixelSize: Theme.fontBody
+                    font.pixelSize: Theme.fontSizeSmall
                     clip: true
                     onAccepted: join.submit()
 
