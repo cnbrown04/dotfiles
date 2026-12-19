@@ -72,9 +72,8 @@ EOF
         else systemctl --user unset-environment FREETYPE_PROPERTIES; fi
         dbus-update-activation-environment FREETYPE_PROPERTIES="$val" 2>/dev/null || true
         # Most apps are launched from Asyar or the dock, so those two restart with the new value
-        # (same commands as hyprland.lua's exec lines).
-        pkill -x asyar || true
-        hypr dispatch 'hl.dsp.exec_cmd("WEBKIT_SKIA_ENABLE_CPU_RENDERING=1 asyar")'
+        # (Asyar is a systemd service, which picks up the new value from set-environment above).
+        systemctl --user restart asyar.service
         pkill -x qs || true
         sleep 0.5
         hypr dispatch 'hl.dsp.exec_cmd("QML_DISABLE_DISTANCEFIELD=1 qs")'

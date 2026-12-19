@@ -1,0 +1,15 @@
+[Unit]
+Description=Asyar launcher
+Documentation=https://github.com/Xoshbin/asyar
+# Started by hyprland.lua right after it exports the Wayland session to systemd (graphical-session.target isn't used).
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
+# CPU Skia: WebKit's GPU text path is soft on NVIDIA (~/config.md 1.35)
+Environment=WEBKIT_SKIA_ENABLE_CPU_RENDERING=1
+ExecStart=/usr/bin/asyar
+# Back up after a crash; choosing Quit in Asyar (clean exit) leaves it off
+Restart=on-failure
+RestartSec=2
