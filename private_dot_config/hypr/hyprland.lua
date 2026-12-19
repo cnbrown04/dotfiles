@@ -433,7 +433,8 @@ hl.window_rule({
     name  = "float-asyar",
     match = { class = "^asyar$" },
 
-    float    = true,
-    center   = true,
-    rounding = 20,
+    float        = true,
+    center       = true,
+    rounding     = 20,
+    stay_focused = true,  -- follow_mouse would hand focus to the window under the cursor, and Asyar hides on blur
 })
