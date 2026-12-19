@@ -1,0 +1,6 @@
+# Asyar's dark launcher colors (style.css :root[data-theme='dark']): --bg-primary rgb(30,30,32), --text-primary
+# rgba(255,255,255,0.95), --bg-selected rgba(120,150,245,0.24) flattened onto the background. Palette: Ghostty's default.
+background = #1e1e20
+foreground = #f4f4f4
+selection-background = #353b53
+selection-foreground = #f4f4f4

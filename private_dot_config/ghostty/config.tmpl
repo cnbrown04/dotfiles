@@ -3,17 +3,16 @@ font-family = OpenMono Nerd
 # Fallback for symbols JetBrains Mono lacks (e.g. Claude Code's ⏺ U+23FA marker)
 font-family = Noto Sans Symbols2
 font-size = 12
-# No theme: Ghostty's default colors, except the background: near-black #1a1a1a (black lightened ~10%) at 50% opacity
-# (a light smoked tint over the wallpaper, blurred by Hyprland's decoration.blur in hyprland.lua).
-# Ghostty's built-in default background is #282c34 (blue-gray), which looked gray at higher opacity.
-background = #1a1a1a
-background-opacity = 0.5
+# Colors: ./themes/asyar-dark, Asyar's dark launcher colors, at Asyar's 65% opacity, blurred by Hyprland's
+# decoration.blur (hyprland.lua). Always dark, whatever the desktop's Dark Mode is.
+theme = asyar-dark
+background-opacity = 0.65
 {{- if eq .chezmoi.os "darwin" }}
 # No compositor blur on macOS, so Ghostty blurs its own background (true = its default radius, 20)
 background-blur = true
 {{- end }}
-# Popups (Neovim floats, tmux popups such as lazygit) paint the marker background #1a1a1b; this shader
-# renders it as #1a1a1a at 75% opacity, since Ghostty itself has only one window-wide opacity.
+# Popups (Neovim floats, tmux popups such as lazygit) paint the marker background #1a1a1b; this shader renders it
+# as the theme background #1e1e20 at 85% opacity, since Ghostty itself has only one window-wide opacity.
 custom-shader = ~/.config/ghostty/shaders/popup-opacity.glsl
 custom-shader-animation = false
 window-padding-x = 8

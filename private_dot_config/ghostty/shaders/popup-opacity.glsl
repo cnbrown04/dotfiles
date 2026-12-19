@@ -3,16 +3,16 @@
 // Ghostty has one window-wide opacity, so popups can't be more opaque than the
 // terminal on their own. Popups (Neovim floats, tmux popups) paint a reserved
 // marker background, #1a1a1b; Ghostty draws that solid, and this shader turns
-// it into #1a1a1a at POPUP_ALPHA. Text over the marker keeps its own color;
+// it into the theme background #1e1e20 (themes/asyar-dark) at POPUP_ALPHA. Text over the marker keeps its own color;
 // its anti-aliased edges are un-blended from the marker so they don't keep a
 // dark opaque rim.
 //
 // Colors arrive in linear space (alpha-blending = linear-corrected), and the
 // output is premultiplied alpha.
 
-const float POPUP_ALPHA = 0.75;
+const float POPUP_ALPHA = 0.85;
 const vec3 MARKER_SRGB = vec3(26.0, 26.0, 27.0) / 255.0;
-const vec3 TINT_SRGB = vec3(26.0, 26.0, 26.0) / 255.0;
+const vec3 TINT_SRGB = vec3(30.0, 30.0, 32.0) / 255.0;
 const int RADIUS = 2; // px searched around text edges for marker / glyph color
 
 vec3 to_linear(vec3 c) {
