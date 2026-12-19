@@ -39,7 +39,7 @@ do
         hl.env("FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0")
     end
 end
-hl.env("XCURSOR_THEME", "breeze_cursors")   -- Plasma's Breeze cursor (2026-12-18; was the Adwaita default)
+hl.env("XCURSOR_THEME", "breeze-crosshair")   -- Plasma's Breeze cursor (2026-12-18; was the Adwaita default), with a solid black crosshair (screenshot selector, 2026-12-19): ~/.local/share/icons/breeze-crosshair inherits breeze_cursors
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 -- gpg-agent is the SSH agent. It holds the PIV key that signs git commits.

@@ -1,0 +1,43 @@
+{{ if and (eq .chezmoi.os "linux") (or (lookPath "Hyprland") (lookPath "hyprland")) -}}
+#!/bin/sh
+# Hyprland machines: build ~/.local/share/icons/breeze-crosshair, a cursor theme that inherits Plasma's Breeze
+# (breeze_cursors) and replaces only the crosshair (the screenshot selector's cursor) with a solid black one: Breeze's
+# arms fade to half-transparent toward the center and got lost on light pages. hyprland.lua sets XCURSOR_THEME to it.
+# Needs breeze-cursor-theme, rsvg-convert (librsvg2-bin) and python3-gi with GdkPixbuf.
+set -eu
+src=/usr/share/icons/breeze_cursors/cursors_scalable/crosshair/crosshair.svg
+[ -f "$src" ] && command -v rsvg-convert >/dev/null 2>&1 || { echo "chezmoi: breeze cursors or rsvg-convert missing, skipping crosshair" >&2; exit 0; }
+theme="${XDG_DATA_HOME:-$HOME/.local/share}/icons/breeze-crosshair"
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$theme/cursors"
+# The four arm gradients become solid black; the white outline stays
+sed -E 's/fill="url\(#linearGradient134(77|79|81|83)\)"/fill="#000"/' "$src" > "$tmp/crosshair.svg"
+for n in 24 30 36 48 60 72 96; do
+    px=$((n * 32 / 24)); rsvg-convert -w "$px" -h "$px" "$tmp/crosshair.svg" -o "$tmp/$n.png"
+done
+# Pack the PNGs into an Xcursor file (premultiplied ARGB, hotspot 17.5/32 as in Breeze's metadata.json)
+/usr/bin/python3 -I - "$tmp" "$theme/cursors/crosshair" <<'PY'
+import sys, struct, gi
+gi.require_version('GdkPixbuf', '2.0')
+from gi.repository import GdkPixbuf
+src, out = sys.argv[1], sys.argv[2]
+imgs = []
+for n in (24, 30, 36, 48, 60, 72, 96):
+    p = GdkPixbuf.Pixbuf.new_from_file(f'{src}/{n}.png')
+    w, h, r, px = p.get_width(), p.get_height(), p.get_rowstride(), p.get_pixels()
+    data = bytearray()
+    for y in range(h):
+        for x in range(w):
+            R, G, B, A = px[y*r + x*4:y*r + x*4 + 4]
+            m = lambda c: (c*A + 127) // 255
+            data += struct.pack('<I', (A << 24) | (m(R) << 16) | (m(G) << 8) | m(B))
+    hot = int(17.5 * w / 32)
+    imgs.append((n, struct.pack('<9I', 36, 0xfffd0002, n, 1, w, h, hot, hot, 0) + bytes(data)))
+off = 16 + 12 * len(imgs); toc = body = b''
+for n, chunk in imgs:
+    toc += struct.pack('<3I', 0xfffd0002, n, off); off += len(chunk); body += chunk
+open(out, 'wb').write(b'Xcur' + struct.pack('<3I', 16, 0x10000, len(imgs)) + toc + body)
+PY
+ln -sf crosshair "$theme/cursors/cross"
+printf '[Icon Theme]\nName=Breeze crosshair\nComment=breeze_cursors with a solid black crosshair\nInherits=breeze_cursors\n' > "$theme/index.theme"
+{{ end -}}
