@@ -1,7 +1,7 @@
 local M = {}
 
 -- Popup background: Ghostty's popup-opacity shader turns this exact color into
--- #1a1a1a at 75% opacity (see ~/.config/ghostty/shaders/popup-opacity.glsl).
+-- #1e1e20 at 85% opacity (see ~/.config/ghostty/shaders/popup-opacity.glsl).
 local popup_bg = "#1a1a1b"
 
 -- cyberdream UI, transparent so Ghostty's translucent background shows
