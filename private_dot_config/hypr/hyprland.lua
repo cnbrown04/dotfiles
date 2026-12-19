@@ -210,6 +210,11 @@ hl.config({
         force_default_wallpaper = 0,     -- hyprpaper handles the wallpaper
         disable_hyprland_logo   = true,
     },
+    render = {
+        -- No auto-HDR: switching a monitor into HDR for fullscreen video is a full modeset on NVIDIA DP,
+        -- which blanked both screens on enter and exit (2026-12-18). Video is tone-mapped instead.
+        cm_auto_hdr = 0,
+    },
 })
 
 
