@@ -15,7 +15,11 @@ case "${1:-region}" in
         windows=$(hyprctl -j clients | jq -r --argjson ws "$workspaces" \
             '.[] | select(.workspace.id as $w | $ws | index($w)) | select(.hidden | not)
                  | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"')
-        geom=$(printf '%s\n' "$windows" | slurp -d -b '#00000055' -c '#ffffffcc' -s '#ffffff10' -w 1) || exit 0
+        # Outside the selection is dimmed 60%, the selection (dragged box, or the window under the mouse, which
+        # slurp highlights from the start) 20%, with a white edge: on white pages a clear selection over a
+        # maximized window looked like nothing was happening. -B: the clickable window boxes are clear by default and
+        # cut holes in the dim, so they get the same 60%
+        geom=$(printf '%s\n' "$windows" | slurp -d -b '#00000099' -B '#00000099' -c '#ffffff' -s '#00000033' -w 2) || exit 0
         grim -g "$geom" "$file" ;;
     full)
         # The monitor the mouse is on, like macOS's per-display capture
