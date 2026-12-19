@@ -2,7 +2,8 @@
 """Pre-render uniform macOS-style dock icons for the Quickshell dock.
 
 For every installed app (desktop entries):
-  * if the MacTahoe icon theme has the icon, it's used as-is (already macOS-style);
+  * if the MacTahoe icon theme has the icon, it's used as-is (already macOS-style), unless the app is in
+    OWN_ICON (its own icon is already a squircle, so it's just fitted to the tile);
   * otherwise the best other icon (largest PNG, or SVG rendered at 512px) is trimmed and normalized to
     match MacTahoe: icons that already fill a square are re-cut to a squircle, free-form icons are
     centered on a light gradient squircle tile; same 87.5% size and soft shadow as MacTahoe tiles.
@@ -29,6 +30,8 @@ EXPONENT = 4.8          # superellipse exponent; gives corners 0.229 of the tile
 OUT = os.path.expanduser("~/.cache/dock-icons")
 ICON_ROOTS = [os.path.expanduser("~/.local/share/icons"), "/usr/local/share/icons", "/usr/share/icons"]
 PREFERRED_THEMES = ["MacTahoe-dark", "MacTahoe"]   # used as-is when they have the icon
+# Apps whose own icon is already a macOS-style squircle: skip MacTahoe's version and fit the app's icon to the tile
+OWN_ICON = {"helium"}
 THEMES = ["hicolor", "Adwaita"]
 APP_DIRS = [os.path.expanduser("~/.local/share/applications"), "/usr/local/share/applications",
             "/usr/share/applications"]
@@ -172,7 +175,7 @@ def main():
         dest = os.path.join(OUT, key + ".png")
         if os.path.exists(dest) and not force:
             continue
-        preferred = None if os.path.isabs(name) else find_preferred(name)
+        preferred = None if os.path.isabs(name) or name in OWN_ICON else find_preferred(name)
         if preferred:
             load(preferred, SIZE).save(dest)
             quiet or print(f"  theme {name}  <- {preferred}")
