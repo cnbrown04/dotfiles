@@ -21,7 +21,7 @@ Scope {
     // Pinned apps: desktop entry id + the window app ids that belong to it
     // (find a window's app id with: hyprctl activewindow).
     readonly property var pinned: [
-        { entry: "zen",                         appIds: ["zen"] },
+        { entry: "helium",                      appIds: ["helium"] },
         { entry: "com.mitchellh.ghostty",       appIds: ["com.mitchellh.ghostty"] },
         { entry: "nemo",                        appIds: ["nemo"] },
         { entry: "com.orcaslicer.OrcaSlicer",   appIds: ["orca-slicer", "OrcaSlicer"] },
