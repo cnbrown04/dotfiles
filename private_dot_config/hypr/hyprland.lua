@@ -132,8 +132,8 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 6,
-        rounding_power = 2,
+        rounding       = 12,   -- was 6 until 2026-12-19 (20 and 16 tried); Asyar matches (float-asyar)
+        rounding_power = 4,    -- squircle (superellipse) corners like macOS; 2 = circular arcs (2026-12-19)
 
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
@@ -453,6 +453,6 @@ hl.window_rule({
 
     float        = true,
     center       = true,
-    rounding     = 20,
+    rounding     = 12,
     stay_focused = true,  -- follow_mouse would hand focus to the window under the cursor, and Asyar hides on blur
 })
