@@ -90,7 +90,7 @@ hl.on("hyprland.start", function ()
     end
     hl.exec_cmd("dock-icons --quiet; QML_DISABLE_DISTANCEFIELD=1 qs")                         -- dock icon tiles for new apps, then quickshell (bar, dock, polkit)
     hl.exec_cmd("systemctl --user start hokum.service")           -- notification daemon (graphical-session.target isn't used here)
-    hl.exec_cmd("GTK_THEME=adw-gtk3-dark WEBKIT_SKIA_ENABLE_CPU_RENDERING=1 asyar")  -- launcher daemon (dark GTK backing matches theme; CPU Skia: WebKit's GPU text path is soft on NVIDIA)
+    hl.exec_cmd("WEBKIT_SKIA_ENABLE_CPU_RENDERING=1 asyar")  -- launcher daemon (CPU Skia: WebKit's GPU text path is soft on NVIDIA)
     hl.exec_cmd("udiskie")                                        -- automount USB drives
     hl.exec_cmd("moniqued")                                       -- monique hotplug profile daemon
     hl.exec_cmd("keyd-hypr-mapper")                               -- per-app Cmd mappings + keyboard mode (keyd)
