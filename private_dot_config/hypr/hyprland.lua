@@ -68,6 +68,13 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")                                      -- wallpaper
     hl.exec_cmd("hypridle")                                       -- idle -> hyprlock
     hl.exec_cmd("nightshift start")                               -- Night Shift: writes hyprsunset.conf, starts hyprsunset, ~/.local/bin
+    if host.primary_monitor then
+        -- XWayland primary: Wine/Proton and X11 games use it for fullscreen and resolution lists
+        -- primary_monitor is "desc:<prefix>", so look up the output name (DP-5 etc.) first
+        local desc = host.primary_monitor:gsub("^desc:", "")
+        hl.exec_cmd("sh -c 'xrandr --output \"$(hyprctl monitors -j | jq -r --arg d \"" .. desc ..
+            "\" \".[] | select(.description | startswith(\\$d)) | .name\")\" --primary'")
+    end
     if host.wayvnc_output then
         hl.exec_cmd("wayvnc --output=" .. host.wayvnc_output)     -- VNC for Termix, ~/.config/wayvnc/config sets the address
     end
