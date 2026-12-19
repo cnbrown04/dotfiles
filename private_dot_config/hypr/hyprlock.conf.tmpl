@@ -1,3 +1,5 @@
+{{- /* password box + clock go on the primary monitor only (hosts.toml); the rest just get the blurred background */ -}}
+{{- $lockmon := dig "hosts" .chezmoi.hostname "primary_monitor" "" . }}
 # sample hyprlock.conf
 # for more configuration options, refer https://wiki.hyprland.org/Hypr-Ecosystem/hyprlock
 #
@@ -40,7 +42,7 @@ background {
 }
 
 input-field {
-    monitor =
+    monitor = {{ $lockmon }}
     size = 20%, 5%
     outline_thickness = 3
     inner_color = rgba(0, 0, 0, 0.0) # no fill
@@ -75,7 +77,7 @@ input-field {
 
 # TIME
 label {
-    monitor =
+    monitor = {{ $lockmon }}
     text = $TIME # ref. https://wiki.hyprland.org/Hypr-Ecosystem/hyprlock/#variable-substitution
     font_size = 90
     font_family = $font
@@ -87,7 +89,7 @@ label {
 
 # DATE
 label {
-    monitor =
+    monitor = {{ $lockmon }}
     text = cmd[update:60000] date +"%A, %d %B %Y" # update every 60 seconds
     font_size = 25
     font_family = $font
