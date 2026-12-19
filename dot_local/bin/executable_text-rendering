@@ -1,0 +1,84 @@
+#!/bin/sh
+# text-rendering: font smoothing + FreeType stem darkening (Control Center "Text Rendering" page, ~/config.md 1.35).
+#
+#   text-rendering                              print the settings as JSON: {"smoothing":"grayscale","stem":true}
+#   text-rendering smoothing grayscale|subpixel live: GTK's font-antialiasing setting + a fontconfig rgba rule.
+#                                               GTK3/WebKit apps switch right away; Qt and Chromium apps on restart.
+#                                               GTK4 apps stay grayscale either way.
+#   text-rendering stem on|off|toggle           FREETYPE_PROPERTIES for apps started from now on (set in Hyprland,
+#                                               systemd and D-Bus), and restarts Asyar and Quickshell so they and
+#                                               the apps they launch get it. Apps already open keep the old value.
+#
+# Settings live in ~/.config/text-rendering.conf; hyprland.lua reads stem= from it at login.
+set -e
+
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/text-rendering.conf"
+fc="${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/conf.d/50-text-rendering.conf"
+props="cff:no-stem-darkening=0 autofitter:no-stem-darkening=0"
+
+get() { sed -n "s/^$1=//p" "$conf" 2>/dev/null | tail -n 1; }
+smoothing=$(get smoothing); smoothing=${smoothing:-grayscale}
+stem=$(get stem); stem=${stem:-on}
+
+save() { printf 'smoothing=%s\nstem=%s\n' "$smoothing" "$stem" > "$conf"; }
+usage() { sed -n '4,11p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+
+hypr() {
+    if [ -z "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+        HYPRLAND_INSTANCE_SIGNATURE=$(ls -t "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/hypr" 2>/dev/null | head -n 1)
+        export HYPRLAND_INSTANCE_SIGNATURE
+    fi
+    hyprctl "$@" > /dev/null 2>&1 || true
+}
+
+case "${1:-status}" in
+    status)
+        printf '{"smoothing":"%s","stem":%s}\n' "$smoothing" "$([ "$stem" = on ] && echo true || echo false)"
+        ;;
+
+    smoothing)
+        case "$2" in grayscale|subpixel) smoothing=$2 ;; *) usage ;; esac
+        save
+        if [ "$smoothing" = subpixel ]; then
+            mkdir -p "$(dirname "$fc")"
+            cat > "$fc" <<'EOF'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<!-- Written by ~/.local/bin/text-rendering: subpixel (RGB) font smoothing. Removed again for grayscale. -->
+<fontconfig>
+  <match target="pattern">
+    <edit name="rgba" mode="assign"><const>rgb</const></edit>
+    <edit name="lcdfilter" mode="assign"><const>lcddefault</const></edit>
+  </match>
+</fontconfig>
+EOF
+            gsettings set org.gnome.desktop.interface font-antialiasing rgba
+        else
+            rm -f "$fc"
+            gsettings set org.gnome.desktop.interface font-antialiasing grayscale
+        fi
+        ;;
+
+    stem)
+        case "$2" in
+            on|off) stem=$2 ;;
+            toggle) [ "$stem" = on ] && stem=off || stem=on ;;
+            *) usage ;;
+        esac
+        save
+        val=""; [ "$stem" = on ] && val=$props
+        hypr eval "hl.env(\"FREETYPE_PROPERTIES\", \"$val\")"
+        if [ -n "$val" ]; then systemctl --user set-environment FREETYPE_PROPERTIES="$val"
+        else systemctl --user unset-environment FREETYPE_PROPERTIES; fi
+        dbus-update-activation-environment FREETYPE_PROPERTIES="$val" 2>/dev/null || true
+        # Most apps are launched from Asyar or the dock, so those two restart with the new value
+        # (same commands as hyprland.lua's exec lines).
+        pkill -x asyar || true
+        hypr dispatch 'hl.dsp.exec_cmd("GTK_THEME=adw-gtk3-dark WEBKIT_SKIA_ENABLE_CPU_RENDERING=1 asyar")'
+        pkill -x qs || true
+        sleep 0.5
+        hypr dispatch 'hl.dsp.exec_cmd("QML_DISABLE_DISTANCEFIELD=1 qs")'
+        ;;
+
+    *) usage ;;
+esac

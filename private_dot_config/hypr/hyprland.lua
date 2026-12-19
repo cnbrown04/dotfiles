@@ -29,6 +29,16 @@ local clipboard   = "xdg-open asyar://extensions/clipboard-history/show-clipboar
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
+-- Stem darkening (heavier, macOS-like glyph strokes) unless ~/.local/bin/text-rendering turned it off.
+-- The Control Center's "Text Rendering" page writes ~/.config/text-rendering.conf.
+do
+    local f = io.open((os.getenv("HOME") or "") .. "/.config/text-rendering.conf")
+    local conf = f and f:read("*a") or ""
+    if f then f:close() end
+    if not conf:match("stem=off") then
+        hl.env("FREETYPE_PROPERTIES", "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0")
+    end
+end
 hl.env("XCURSOR_THEME", "breeze_cursors")   -- Plasma's Breeze cursor (2026-12-18; was the Adwaita default)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
@@ -63,7 +73,7 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 
 hl.on("hyprland.start", function ()
     -- Make the Wayland session visible to systemd/dbus-activated services (portals, etc.)
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE FREETYPE_PROPERTIES")
 
     hl.exec_cmd("hyprpaper")                                      -- wallpaper
     hl.exec_cmd("hypridle")                                       -- idle -> hyprlock
