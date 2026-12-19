@@ -1,4 +1,4 @@
-// A JetBrainsMono Nerd Font icon by codepoint (https://www.nerdfonts.com/cheat-sheet), in a size x size box.
+// A Nerd Font icon (Theme.iconFont) by codepoint (https://www.nerdfonts.com/cheat-sheet), in a size x size box.
 // Nerd Font glyphs sit off-center in their advance width (and vary per glyph), so the text is positioned by its
 // measured ink box: the visible icon is centered exactly, and scale/rotation pivot on its middle.
 import QtQuick
@@ -26,7 +26,7 @@ Item {
         y: Math.round((glyph.height - ink.height) / 2 - ink.y - baselineOffset)
         text: String.fromCodePoint(glyph.code)
         color: glyph.color
-        font.family: Theme.font
+        font.family: Theme.iconFont
         font.pixelSize: glyph.size
     }
 }

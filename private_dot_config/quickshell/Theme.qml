@@ -12,6 +12,7 @@ Singleton {
     readonly property color dim: "#7a7a7a"
     readonly property color panelFg: "#ffffff"       // $panel_fg (transparent panel)
     readonly property string font: "JetBrainsMono Nerd Font"
+    readonly property string iconFont: "JetBrainsMono Nerd Font"   // Glyph.qml: Nerd Font icons by codepoint
     readonly property int fontSize: 14               // 11pt body ($base_font_size)
     readonly property int fontSizeSmall: 12          // caption
 
