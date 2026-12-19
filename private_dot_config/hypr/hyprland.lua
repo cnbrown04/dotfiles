@@ -71,7 +71,7 @@ hl.on("hyprland.start", function ()
     if host.wayvnc_output then
         hl.exec_cmd("wayvnc --output=" .. host.wayvnc_output)     -- VNC for Termix, ~/.config/wayvnc/config sets the address
     end
-    hl.exec_cmd("dock-icons --quiet; qs")                         -- dock icon tiles for new apps, then quickshell (bar, dock, polkit)
+    hl.exec_cmd("dock-icons --quiet; QML_DISABLE_DISTANCEFIELD=1 qs")                         -- dock icon tiles for new apps, then quickshell (bar, dock, polkit)
     hl.exec_cmd("systemctl --user start hokum.service")           -- notification daemon (graphical-session.target isn't used here)
     hl.exec_cmd("GTK_THEME=adw-gtk3-dark asyar")                  -- launcher daemon (dark GTK backing matches theme)
     hl.exec_cmd("udiskie")                                        -- automount USB drives
