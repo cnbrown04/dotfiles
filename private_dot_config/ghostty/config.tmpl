@@ -33,6 +33,9 @@ command = {{ .chezmoi.homeDir }}/.local/bin/tmux-start
 
 # Cmd+V fallback (Shift+Insert) pastes the clipboard, not the primary selection
 keybind = shift+insert=paste_from_clipboard
+
+# Fullscreen is F11 in every app (hyprland.lua), so drop the default Ctrl+Enter (⌘ Enter) toggle
+keybind = ctrl+enter=unbind
 {{- if eq .chezmoi.os "darwin" }}
 # Alt+T opens a terminal from anywhere, like Hyprland's bind (needs Accessibility permission)
 keybind = global:alt+t=new_window

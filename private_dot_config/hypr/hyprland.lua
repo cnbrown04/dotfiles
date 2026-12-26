@@ -265,6 +265,7 @@ hl.bind(mainMod .. " + Q",                hl.dsp.window.close(), { description =
 hl.bind("SUPER + CTRL + Q",                hl.dsp.exec_cmd("loginctl lock-session"), { description = "Session: Lock screen" })  -- Cmd+Ctrl+Q (keyd), like macOS
 hl.bind(mainMod .. " + SHIFT + Q",        hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { description = "Session: Log out" })
 hl.bind(mainMod .. " + SHIFT + SPACE",    hl.dsp.window.float({ action = "toggle" }), { description = "Windows: Toggle floating" })
+hl.bind("F11",                            hl.dsp.window.fullscreen(), { description = "Windows: Toggle fullscreen" })  -- every app; F11 never reaches the app itself
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Windows: Pseudotile" })
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"), { description = "Windows: Toggle split direction" })    -- dwindle only
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("wayvncctl output-cycle"), { description = "Session: Cycle VNC monitor" })  -- VNC: show the next monitor
