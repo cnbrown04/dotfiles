@@ -256,7 +256,7 @@ hl.config({
 local mainMod = "ALT"
 
 -- Apps (everything else launches from Asyar)
-hl.bind(mainMod .. " + T",         hl.dsp.exec_cmd(terminal), { description = "Apps: Terminal" })
+hl.bind(mainMod .. " + Return",    hl.dsp.exec_cmd(terminal), { description = "Apps: Terminal" })
 hl.bind("SUPER + SPACE",           hl.dsp.exec_cmd(menu), { description = "Apps: Launcher" })          -- Cmd+Space (keyd), like Spotlight
 hl.bind("SUPER + SHIFT + V",       hl.dsp.exec_cmd(clipboard), { description = "Apps: Clipboard history" })     -- Cmd+Shift+V (keyd)
 
