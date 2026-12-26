@@ -37,8 +37,8 @@ keybind = shift+insert=paste_from_clipboard
 # Fullscreen is F11 in every app (hyprland.lua), so drop the default Ctrl+Enter (⌘ Enter) toggle
 keybind = ctrl+enter=unbind
 {{- if eq .chezmoi.os "darwin" }}
-# Alt+T opens a terminal from anywhere, like Hyprland's bind (needs Accessibility permission)
-keybind = global:alt+t=new_window
+# Alt+Enter opens a terminal from anywhere, like Hyprland's bind (needs Accessibility permission)
+keybind = global:alt+enter=new_window
 {{- end }}
 
 # Disable the "Copied to clipboard" toast that pops up at the bottom of the window on copy
