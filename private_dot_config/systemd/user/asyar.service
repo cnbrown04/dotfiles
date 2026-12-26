@@ -10,6 +10,8 @@ ExecCondition=/bin/sh -c '[ -n "$WAYLAND_DISPLAY" ]'
 # CPU Skia: WebKit's GPU text path is soft on NVIDIA (~/config.md 1.35)
 Environment=WEBKIT_SKIA_ENABLE_CPU_RENDERING=1
 ExecStart=/usr/bin/asyar
+# Only stop Asyar itself: anything it started that's still in this unit survives a restart
+KillMode=process
 # Back up after a crash; choosing Quit in Asyar (clean exit) leaves it off
 Restart=on-failure
 RestartSec=2
