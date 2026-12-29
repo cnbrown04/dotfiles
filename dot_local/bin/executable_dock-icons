@@ -28,13 +28,23 @@ FULL_TILE_FILL = 0.88   # trimmed icon at least this opaque -> treat as an alrea
 EXPONENT = 4.8          # superellipse exponent; gives corners 0.229 of the tile, matching MacTahoe
 
 OUT = os.path.expanduser("~/.cache/dock-icons")
-ICON_ROOTS = [os.path.expanduser("~/.local/share/icons"), "/usr/local/share/icons", "/usr/share/icons"]
+ICON_ROOTS = [os.path.expanduser("~/.local/share/icons"), os.path.expanduser("~/.local/share/flatpak/exports/share/icons"),
+              "/var/lib/flatpak/exports/share/icons", "/usr/local/share/icons", "/usr/share/icons"]
 PREFERRED_THEMES = ["MacTahoe-dark", "MacTahoe"]   # used as-is when they have the icon
 # Apps whose own icon is already a macOS-style squircle: skip MacTahoe's version and fit the app's icon to the tile
 OWN_ICON = {"helium"}
+# Apps MacTahoe covers under another icon name
+THEME_NAMES = {
+    "app.legcord.Legcord": "discord",
+    "com.orcaslicer.OrcaSlicer": "orca-slicer",
+    "input-keyboard": "preferences-desktop-keyboard",   # Keyboard Mode
+    "steam_icon_4000": "garry's-mod",
+}
 THEMES = ["hicolor", "Adwaita"]
-APP_DIRS = [os.path.expanduser("~/.local/share/applications"), "/usr/local/share/applications",
-            "/usr/share/applications"]
+APP_DIRS = [os.path.expanduser("~/.local/share/applications"),
+            os.path.expanduser("~/.local/share/flatpak/exports/share/applications"),
+            "/var/lib/flatpak/exports/share/applications", "/usr/local/share/applications", "/usr/share/applications"]
+ASYAR_CACHE = os.path.expanduser("~/.local/share/org.asyar/icon_cache")
 
 
 def squircle_mask(size):
@@ -153,14 +163,26 @@ EXTRA_ICONS = ["user-trash", "user-trash-full"]   # dock items that aren't apps
 
 
 def icon_names():
-    names = set(EXTRA_ICONS)
+    """Icon name -> the .desktop files that use it."""
+    names = {n: [] for n in EXTRA_ICONS}
     for d in APP_DIRS:
         for f in glob.glob(f"{d}/*.desktop"):
             for line in open(f, errors="replace"):
                 if line.startswith("Icon="):
-                    names.add(line.split("=", 1)[1].strip())
+                    names.setdefault(line.split("=", 1)[1].strip(), []).append(f)
                     break
-    return sorted(n for n in names if n)
+    return sorted((n, files) for n, files in names.items() if n)
+
+
+def forget_in_asyar(desktop_files):
+    """Drop Asyar's cached copy of these launchers' icons, so its next scan picks up the new tile."""
+    for f in desktop_files:
+        stem = f.replace("/", "_").replace(" ", "_").replace(".app", "").replace(".desktop", "")
+        for ext in ("png", "svg", "missing"):
+            try:
+                os.remove(os.path.join(ASYAR_CACHE, f"{stem}.{ext}"))
+            except FileNotFoundError:
+                pass
 
 
 def main():
@@ -169,15 +191,16 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     inner = round(SIZE * (1 - 2 * MARGIN))
     mask = squircle_mask(inner)
-    for name in icon_names():
+    for name, desktop_files in icon_names():
         # Icon= is a theme name ("com.github.monique") or an absolute path ("/usr/share/pixmaps/x.png")
         key = os.path.splitext(os.path.basename(name))[0] if os.path.isabs(name) else name
         dest = os.path.join(OUT, key + ".png")
         if os.path.exists(dest) and not force:
             continue
-        preferred = None if os.path.isabs(name) or name in OWN_ICON else find_preferred(name)
+        preferred = None if os.path.isabs(name) or name in OWN_ICON else find_preferred(THEME_NAMES.get(name, name))
         if preferred:
             load(preferred, SIZE).save(dest)
+            forget_in_asyar(desktop_files)
             quiet or print(f"  theme {name}  <- {preferred}")
             continue
         src = find_icon(name)
@@ -192,6 +215,7 @@ def main():
         if result:
             img, kind = result
             img.save(dest)
+            forget_in_asyar(desktop_files)
             quiet or print(f"  {kind:5} {name}  <- {src}")
 
 
