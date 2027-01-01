@@ -75,7 +75,11 @@ hl.on("hyprland.start", function ()
     -- Make the Wayland session visible to systemd/dbus-activated services (portals, etc.)
     -- then start the session's systemd services, which need that environment: Asyar (launcher, restarts if it crashes)
     -- and Ghostty (kept running, quit-after-last-window-closed = false, so ⌘T opens a window instantly)
-    hl.exec_cmd("dbus-update-activation-environment --systemd XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE FREETYPE_PROPERTIES"
+    local env_vars = "XDG_SESSION_TYPE=wayland WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE FREETYPE_PROPERTIES"
+    if host.nvidia then
+        env_vars = env_vars .. " LIBVA_DRIVER_NAME __GLX_VENDOR_LIBRARY_NAME NVD_BACKEND"
+    end
+    hl.exec_cmd("dbus-update-activation-environment --systemd " .. env_vars
         .. " && systemctl --user start asyar.service app-com.mitchellh.ghostty.service")
 
     hl.exec_cmd("hyprpaper")                                      -- wallpaper
