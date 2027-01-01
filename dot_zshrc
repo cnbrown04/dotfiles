@@ -7,6 +7,14 @@ HISTSIZE=50000
 SAVEHIST=50000
 setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
 
+# Homebrew. .zprofile does this for login shells; this covers the rest. Must stay above compinit for brew completions.
+if (( ! $+commands[brew] )); then
+  for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    [ -x "$brew" ] && eval "$("$brew" shellenv zsh)" && break
+  done
+  unset brew
+fi
+
 # Zap plugin manager (~/.local/share/zap, branch release-v1). Update plugins: zap update
 [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/zap/zap.zsh" ] && source "${XDG_DATA_HOME:-$HOME/.local/share}/zap/zap.zsh"
 
